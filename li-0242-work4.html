@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Flora 花房 · 鲜花绿植商城</title>
+<style>
+:root{
+  --green-900:#17352a;
+  --green-700:#1f4d3a;
+  --green-600:#2c5c3e;
+  --green-100:#e8f1ea;
+  --cream:#f7f4ee;
+  --card:#fffaf3;
+  --pink:#d98a9b;
+  --pink-soft:#fbe7ec;
+  --line:#e7e0d4;
+  --text:#2b3a32;
+  --muted:#7a8a80;
+  --shadow:0 10px 30px rgba(31,77,58,.12);
+  --shadow-hover:0 18px 40px rgba(31,77,58,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+/* ===== 顶部导航 ===== */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 0;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand svg{width:30px;height:30px;}
+.brand-name{font-size:20px;font-weight:700;color:var(--green-900);letter-spacing:.5px;}
+.cart-badge{
+  display:flex;align-items:center;gap:8px;
+  background:var(--green-900);color:#fff;
+  padding:8px 16px;border-radius:999px;font-size:14px;
+}
+.cart-badge .num{
+  background:var(--pink);border-radius:50%;min-width:22px;height:22px;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;
+}
+
+/* ===== Hero ===== */
+.hero{
+  display:grid;grid-template-columns:1fr;gap:24px;
+  background:linear-gradient(135deg,var(--green-700) 0%,var(--green-900) 100%);
+  border-radius:24px;padding:32px 28px;color:#fff;
+  margin:10px 0 32px;
+}
+.hero h1{font-size:30px;font-weight:700;line-height:1.3;margin-bottom:10px;}
+.hero p{color:#dce8df;max-width:480px;}
+.hero-clock{
+  display:flex;align-items:center;gap:20px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;padding:18px 22px;justify-content:center;
+}
+.clock{
+  width:96px;height:96px;border:2px solid rgba(255,255,255,.35);
+  border-radius:50%;position:relative;background:rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.hand{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;background:#fff;border-radius:4px;}
+.hour{width:5px;height:26px;margin-left:-2.5px;}
+.min{width:3px;height:36px;margin-left:-1.5px;background:#e8f1ea;}
+.sec{width:2px;height:42px;margin-left:-1px;background:var(--pink);}
+.hero-time .date{font-size:15px;color:#dce8df;}
+.hero-time .clocktext{font-size:22px;font-weight:700;letter-spacing:1px;}
+
+/* ===== 区块标题 ===== */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 18px;}
+.section-head h2{font-size:22px;color:var(--green-900);}
+.section-head .hint{color:var(--muted);font-size:14px;}
+
+/* ===== 商品网格 ===== */
+.grid{display:grid;grid-template-columns:1fr;gap:20px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.card-img{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--green-100) 0%,var(--pink-soft) 100%);
+}
+.card-img svg{width:72px;height:72px;}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.card-title{font-size:17px;font-weight:600;color:var(--green-900);}
+.card-desc{font-size:14px;color:var(--muted);flex:1;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.price{font-size:20px;font-weight:700;color:var(--green-700);}
+.price small{font-size:12px;color:var(--muted);font-weight:400;}
+.add-btn{
+  background:var(--green-700);color:#fff;border:none;border-radius:10px;
+  padding:9px 16px;font-size:14px;cursor:pointer;transition:background .2s;
+}
+.add-btn:hover{background:var(--green-900);}
+
+/* ===== 购物车 ===== */
+.cart{
+  margin:34px 0 50px;background:#fff;border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+}
+.cart-head{
+  padding:20px 24px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-head h2{font-size:19px;color:var(--green-900);}
+.cart-body{padding:10px 24px;min-height:60px;}
+.cart-empty{color:var(--muted);padding:24px 0;text-align:center;}
+.cart-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px dashed var(--line);gap:12px;flex-wrap:wrap;
+}
+.cart-item .info{min-width:0;}
+.cart-item .name{font-weight:600;color:var(--green-900);}
+.cart-item .sub{font-size:13px;color:var(--muted);}
+.qty{display:flex;align-items:center;gap:10px;}
+.qty button{
+  width:30px;height:30px;border:1px solid var(--line);background:var(--cream);
+  border-radius:8px;cursor:pointer;font-size:16px;color:var(--green-700);
+}
+.qty button:hover{background:var(--green-100);}
+.qty span{min-width:24px;text-align:center;font-weight:600;}
+.summary{padding:20px 24px;background:var(--cream);}
+.summary-row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px;}
+.summary-row .label{color:var(--muted);}
+.summary-row.final{
+  margin-top:10px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:19px;font-weight:700;color:var(--green-900);
+}
+.summary-row.final .value{color:#b82626;}
+.promo-tag{
+  display:inline-block;background:var(--pink-soft);color:var(--pink);
+  font-size:12px;padding:2px 10px;border-radius:999px;margin-left:6px;
+}
+
+/* ===== 响应式 ===== */
+@media (min-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .hero{grid-template-columns:1.4fr 1fr;align-items:center;}
+}
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(3,1fr);}
+  .hero h1{font-size:34px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 导航 -->
+  <div class="nav">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1f4d3a" stroke-width="1.8">
+        <path d="M12 21c-4 0-7-2.6-7-6 0-3.5 3-7 7-11 4 4 7 7.5 7 11 0 3.4-3 6-7 6Z"/>
+        <path d="M12 8v8M9 11l3-3 3 3"/>
+      </svg>
+      <span class="brand-name">Flora 花房</span>
+    </div>
+    <div class="cart-badge">
+      <span>购物车</span><span class="num" id="cartCount">0</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>把一束自然，<br>带进你的日常。</h1>
+      <p>精选当季鲜切花、居家绿植与盆栽，当日下单新鲜打包。页面时钟实时走动，结算按金额与时段优惠自动计算。</p>
+    </div>
+    <div class="hero-clock">
+      <div class="clock">
+        <div class="hand hour" id="h"></div>
+        <div class="hand min" id="m"></div>
+        <div class="hand sec" id="s"></div>
+      </div>
+      <div class="hero-time">
+        <div class="date" id="timeText"></div>
+        <div class="clocktext" id="clockText"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品 -->
+  <div class="section-head">
+    <h2>本季花选</h2>
+    <span class="hint">点击按钮加入购物车，数量可在下方增减</span>
+  </div>
+  <div class="grid" id="goodsGrid"></div>
+
+  <!-- 购物车 -->
+  <section class="cart">
+    <div class="cart-head">
+      <h2>购物车明细</h2>
+      <span class="hint" id="promoHint"></span>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="summary">
+      <div class="summary-row"><span class="label">商品总额</span><span id="sumGoods">0 元</span></div>
+      <div class="summary-row"><span class="label">配送费</span><span id="deliverFee">0 元</span></div>
+      <div class="summary-row"><span class="label">金额优惠（满 99 减 10）</span><span id="discountMoney">0 元</span></div>
+      <div class="summary-row"><span class="label">限时优惠</span><span id="discountTime">0 元</span></div>
+      <div class="summary-row final"><span>应付合计</span><span class="value" id="finalPay">0 元</span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// 商品数据
+var GOODS = [
+  {id:1, name:"卡罗拉红玫瑰花束", desc:"19 枝精选红玫瑰，配尤加利叶，适合节日送礼。", price:49, hue:"rose"},
+  {id:2, name:"满天星混搭花束", desc:"粉白满天星搭配情人草，轻盈蓬松，耐看耐久。", price:36, hue:"baby"},
+  {id:3, name:"郁金香抱抱桶", desc:"10 枝荷兰郁金香桶装，奶油色系，清新优雅。", price:58, hue:"tulip"},
+  {id:4, name:"多肉组合盆栽", desc:"6 款多肉拼盆，铺面白石，桌面好养小绿植。", price:32, hue:"succulent"},
+  {id:5, name:"龟背竹室内盆栽", desc:"大叶龟背竹配水泥盆，耐阴好养，净化空气。", price:45, hue:"monstera"},
+  {id:6, name:"向日葵晨光花束", desc:"5 枝向阳向日葵，搭配洋甘菊，明亮治愈。", price:39, hue:"sun"}
+];
+
+// 限时优惠：09:00-11:00 减 6；18:00-20:00 减 4
+var timePromoList = [
+  {sH:9,  sM:0, eH:11, eM:0, val:6},
+  {sH:18, sM:0, eH:20, eM:0, val:4}
+];
+
+var cart = [];
+
+// 商品 SVG 图标
+function flowerSVG(type){
+  var petals = {
+    rose:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="6" r="3.5"/><circle cx="17" cy="10" r="3.5"/><circle cx="15" cy="16" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="7" cy="10" r="3.5"/>',
+    baby:'<circle cx="8" cy="8" r="2"/><circle cx="16" cy="9" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="18" cy="14" r="2"/>',
+    tulip:'<path d="M12 4c-3 2-3 6 0 9 3-3 3-7 0-9Z"/><path d="M12 13v6"/><path d="M12 16c-2 0-3-1-4-2"/>',
+    succulent:'<path d="M12 18c-2-3-2-6 0-8 2 2 2 5 0 8Z"/><path d="M8 17c-1-3 0-5 2-6M16 17c1-3 0-5-2-6"/>',
+    monstera:'<path d="M6 18c-2-4-1-9 3-12 3 3 4 8 1 12M12 18c1-4 4-7 8-8-1 4-4 7-8 8Z"/>',
+    sun:'<circle cx="12" cy="12" r="3.5"/><g stroke="#2c5c3e" stroke-width="1.6"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></g>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#2c5c3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+petals[type]+'</svg>';
+}
+
+// 渲染商品
+function renderGoods(){
+  var grid = document.getElementById("goodsGrid");
+  grid.innerHTML = "";
+  for(var i=0;i<GOODS.length;i++){
+    var g = GOODS[i];
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="card-img">'+flowerSVG(g.hue)+'</div>'+
+      '<div class="card-body">'+
+        '<div class="card-title">'+g.name+'</div>'+
+        '<div class="card-desc">'+g.desc+'</div>'+
+        '<div class="card-foot">'+
+          '<div class="price">¥'+g.price+' <small>/ 束</small></div>'+
+          '<button class="add-btn" data-id="'+g.id+'">加入购物车</button>'+
+        '</div>'+
+      '</div>';
+    grid.appendChild(card);
+  }
+  var btns = grid.querySelectorAll(".add-btn");
+  for(var k=0;k<btns.length;k++){
+    btns[k].onclick = function(){ addToCart(Number(this.dataset.id)); };
+  }
+}
+
+// 时钟
+function drawClock(){
+  var now = new Date();
+  var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  document.getElementById("timeText").innerText = now.toLocaleDateString();
+  document.getElementById("clockText").innerText =
+    (h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  var degH = (h%12)*30 + m*0.5;
+  var degM = m*6, degS = s*6;
+  document.getElementById("h").style.transform = "rotate("+degH+"deg)";
+  document.getElementById("m").style.transform = "rotate("+degM+"deg)";
+  document.getElementById("s").style.transform = "rotate("+degS+"deg)";
+}
+setInterval(drawClock,1000);
+drawClock();
+
+// 限时优惠判定
+function getTimeDiscount(){
+  var now = new Date();
+  var cur = now.getHours()*60 + now.getMinutes();
+  for(var i=0;i<timePromoList.length;i++){
+    var p = timePromoList[i];
+    var start = p.sH*60+p.sM, end = p.eH*60+p.eM;
+    if(cur>=start && cur<=end) return p.val;
+  }
+  return 0;
+}
+
+function addToCart(id){
+  var found = null;
+  for(var i=0;i<cart.length;i++){ if(cart[i].id===id){found=cart[i];break;} }
+  var g = GOODS.find(function(x){return x.id===id;});
+  if(found){ found.count += 1; }
+  else{ cart.push({id:id, name:g.name, price:g.price, count:1}); }
+  renderCart();
+}
+
+function changeCount(idx, delta){
+  cart[idx].count += delta;
+  if(cart[idx].count<=0) cart.splice(idx,1);
+  renderCart();
+}
+
+function renderCart(){
+  var box = document.getElementById("cartBody");
+  box.innerHTML = "";
+  if(cart.length===0){
+    box.innerHTML = '<div class="cart-empty">购物车还是空的，去上方挑一束喜欢的花吧。</div>';
+  }else{
+    for(var i=0;i<cart.length;i++){
+      var g = cart[i];
+      var item = document.createElement("div");
+      item.className = "cart-item";
+      item.innerHTML =
+        '<div class="info">'+
+          '<div class="name">'+g.name+'</div>'+
+          '<div class="sub">单价 ¥'+g.price+' · 小计 ¥'+(g.price*g.count)+'</div>'+
+        '</div>'+
+        '<div class="qty">'+
+          '<button onclick="changeCount('+i+',-1)">−</button>'+
+          '<span>'+g.count+'</span>'+
+          '<button onclick="changeCount('+i+',1)">+</button>'+
+        '</div>';
+      box.appendChild(item);
+    }
+  }
+  var totalCount = 0;
+  for(var j=0;j<cart.length;j++){ totalCount += cart[j].count; }
+  document.getElementById("cartCount").innerText = totalCount;
+  calcAll();
+}
+
+function calcAll(){
+  var totalGoods = 0;
+  for(var i=0;i<cart.length;i++){ totalGoods += cart[i].price*cart[i].count; }
+  var deliverFee = 0, moneyDiscount = 0;
+  if(totalGoods>=59 && totalGoods<99){ deliverFee = 6; }
+  else if(totalGoods>=99){ moneyDiscount = 10; deliverFee = 0; }
+  var timeDiscount = getTimeDiscount();
+  var finalPay = totalGoods + deliverFee - moneyDiscount - timeDiscount;
+  if(finalPay<0) finalPay = 0;
+
+  document.getElementById("sumGoods").innerText = totalGoods+" 元";
+  document.getElementById("deliverFee").innerText = deliverFee+" 元";
+  document.getElementById("discountMoney").innerText = moneyDiscount+" 元";
+  document.getElementById("discountTime").innerText = timeDiscount+" 元";
+  document.getElementById("finalPay").innerText = finalPay+" 元";
+
+  var hint = document.getElementById("promoHint");
+  if(timeDiscount>0){ hint.innerHTML = '<span class="promo-tag">限时优惠已生效，减 '+timeDiscount+' 元</span>'; }
+  else{ hint.innerHTML = '<span class="hint">当前不在限时优惠时段</span>'; }
+}
+
+renderGoods();
+renderCart();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
